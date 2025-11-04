@@ -1,0 +1,15 @@
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\bin\Debug\net8.0\SubscriptionManagement.Infrastructure.deps.json
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\bin\Debug\net8.0\SubscriptionManagement.Infrastructure.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\bin\Debug\net8.0\SubscriptionManagement.Infrastructure.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\bin\Debug\net8.0\SubscriptionManagement.Domain.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\bin\Debug\net8.0\SubscriptionManagement.Domain.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\SubscriptionManagement.Infrastructure.csproj.AssemblyReference.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\SubscriptionManagement.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\SubscriptionManagement.Infrastructure.AssemblyInfoInputs.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\SubscriptionManagement.Infrastructure.AssemblyInfo.cs
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\SubscriptionManagement.Infrastructure.csproj.CoreCompileInputs.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\Subscrip.45EE81CB.Up2Date
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\SubscriptionManagement.Infrastructure.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\refint\SubscriptionManagement.Infrastructure.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\SubscriptionManagement.Infrastructure.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Infrastructure\obj\Debug\net8.0\ref\SubscriptionManagement.Infrastructure.dll

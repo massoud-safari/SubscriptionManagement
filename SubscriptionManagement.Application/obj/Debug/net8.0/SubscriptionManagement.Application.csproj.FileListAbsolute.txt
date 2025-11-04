@@ -1,0 +1,15 @@
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\bin\Debug\net8.0\SubscriptionManagement.Application.deps.json
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\bin\Debug\net8.0\SubscriptionManagement.Application.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\bin\Debug\net8.0\SubscriptionManagement.Application.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\bin\Debug\net8.0\SubscriptionManagement.Domain.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\bin\Debug\net8.0\SubscriptionManagement.Domain.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\SubscriptionManagement.Application.csproj.AssemblyReference.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\SubscriptionManagement.Application.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\SubscriptionManagement.Application.AssemblyInfoInputs.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\SubscriptionManagement.Application.AssemblyInfo.cs
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\SubscriptionManagement.Application.csproj.CoreCompileInputs.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\Subscrip.DE902EDD.Up2Date
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\SubscriptionManagement.Application.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\refint\SubscriptionManagement.Application.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\SubscriptionManagement.Application.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Application\obj\Debug\net8.0\ref\SubscriptionManagement.Application.dll

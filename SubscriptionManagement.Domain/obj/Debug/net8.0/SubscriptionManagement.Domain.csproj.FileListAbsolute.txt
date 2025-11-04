@@ -1,0 +1,11 @@
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\bin\Debug\net8.0\SubscriptionManagement.Domain.deps.json
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\bin\Debug\net8.0\SubscriptionManagement.Domain.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\bin\Debug\net8.0\SubscriptionManagement.Domain.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\SubscriptionManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\SubscriptionManagement.Domain.AssemblyInfoInputs.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\SubscriptionManagement.Domain.AssemblyInfo.cs
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\SubscriptionManagement.Domain.csproj.CoreCompileInputs.cache
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\SubscriptionManagement.Domain.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\refint\SubscriptionManagement.Domain.dll
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\SubscriptionManagement.Domain.pdb
+c:\Users\M-PC\RiderProjects\SubscriptionManagement\SubscriptionManagement.Domain\obj\Debug\net8.0\ref\SubscriptionManagement.Domain.dll

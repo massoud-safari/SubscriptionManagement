@@ -1,0 +1,7 @@
+﻿services:
+  subscriptionmanagement.restapi:
+    image: subscriptionmanagement.restapi
+    build:
+      context: .
+      dockerfile: SubscriptionManagement.RestApi/Dockerfile
+

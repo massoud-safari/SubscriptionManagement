@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "SubscriptionManagement.Application/1.0.0": {
+        "dependencies": {
+          "SubscriptionManagement.Domain": "1.0.0"
+        },
+        "runtime": {
+          "SubscriptionManagement.Application.dll": {}
+        }
+      },
+      "SubscriptionManagement.Domain/1.0.0": {
+        "runtime": {
+          "SubscriptionManagement.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SubscriptionManagement.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SubscriptionManagement.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
