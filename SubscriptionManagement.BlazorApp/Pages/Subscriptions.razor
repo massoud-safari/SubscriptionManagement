@@ -1,0 +1,286 @@
+@page "/subscriptions"
+@using SubscriptionManagement.Application.SubscriptionPlans.Queries.GetAll
+@using SubscriptionManagement.Application.UserSubscriptions.Queries.GetAll
+@using SubscriptionManagement.BlazorApp.Services
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@inject ISubscriptionService SubscriptionService
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Subscriptions</PageTitle>
+
+@if (!string.IsNullOrEmpty(successMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="oi oi-check"></i> @successMessage
+        <button type="button" class="btn-close" @onclick="() => successMessage = null"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="oi oi-warning"></i> @errorMessage
+        <button type="button" class="btn-close" @onclick="() => errorMessage = null"></button>
+    </div>
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Available Subscription Plans</h4>
+                    <small class="text-muted">Choose a plan to activate</small>
+                </div>
+                <div class="card-body">
+                    @if (subscriptionPlans == null)
+                    {
+                        <div class="text-center">
+                            <div class="spinner-border" role="status"></div>
+                            <p>Loading plans...</p>
+                        </div>
+                    }
+                    else if (!subscriptionPlans.Any())
+                    {
+                        <div class="alert alert-info">
+                            <i class="oi oi-info"></i> No subscription plans available at the moment.
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var plan in subscriptionPlans)
+                        {
+                            var hasActivePlan = userSubscriptions?.Any(s => s.SubscriptionPlanId == plan.Id && s.Status == SubscriptionManagement.Domain.Enums.SubscriptionStatus.Active) == true;
+                            
+                            <div class="card mb-3 @(hasActivePlan ? "border-success" : "")">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h5 class="card-title">
+                                                @plan.Name
+                                                @if (hasActivePlan)
+                                                {
+                                                    <span class="badge bg-success ms-2">Active</span>
+                                                }
+                                            </h5>
+                                            <p class="card-text text-muted">
+                                                <i class="oi oi-clock"></i> Duration: @plan.Duration @plan.DurationType.ToString().ToLower()
+                                            </p>
+                                        </div>
+                                        <div>
+                                            @if (hasActivePlan)
+                                            {
+                                                <span class="text-success"><i class="oi oi-check"></i> Subscribed</span>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-primary" @onclick="() => ActivateSubscription(plan.Id)" disabled="@isProcessing">
+                                                    @if (isProcessing)
+                                                    {
+                                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                                    }
+                                                    <i class="oi oi-plus"></i> Subscribe
+                                                </button>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">My Subscriptions</h4>
+                    <small class="text-muted">Manage your active subscriptions</small>
+                </div>
+                <div class="card-body">
+                    @if (userSubscriptions == null)
+                    {
+                        <div class="text-center">
+                            <div class="spinner-border" role="status"></div>
+                            <p>Loading subscriptions...</p>
+                        </div>
+                    }
+                    else if (!userSubscriptions.Any())
+                    {
+                        <div class="alert alert-info">
+                            <i class="oi oi-info"></i> You don't have any subscriptions yet. Choose a plan from the left to get started!
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var subscription in userSubscriptions.OrderByDescending(s => s.StartDate))
+                        {
+                            var isActive = subscription.Status == SubscriptionManagement.Domain.Enums.SubscriptionStatus.Active;
+                            var isExpired = subscription.EndDate < DateTime.Now;
+                            
+                            <div class="card mb-3 @(isActive ? "border-success" : "border-secondary")">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h5 class="card-title">
+                                                @subscription.SubscriptionPlanName
+                                                <span class="badge @GetStatusBadgeClass(subscription.Status) ms-2">
+                                                    @subscription.Status
+                                                </span>
+                                                @if (isExpired && isActive)
+                                                {
+                                                    <span class="badge bg-warning ms-1">Expired</span>
+                                                }
+                                            </h5>
+                                            
+                                            <div class="row text-muted small">
+                                                <div class="col-6">
+                                                    <i class="oi oi-calendar"></i> <strong>Start:</strong><br/>
+                                                    @subscription.StartDate.ToString("MMM dd, yyyy")
+                                                </div>
+                                                <div class="col-6">
+                                                    <i class="oi oi-calendar"></i> <strong>End:</strong><br/>
+                                                    @subscription.EndDate.ToString("MMM dd, yyyy")
+                                                </div>
+                                            </div>
+                                            
+                                            @if (subscription.CancelDate.HasValue)
+                                            {
+                                                <p class="text-muted small mt-2">
+                                                    <i class="oi oi-x"></i> Cancelled on: @subscription.CancelDate.Value.ToString("MMM dd, yyyy")
+                                                </p>
+                                            }
+                                        </div>
+                                        
+                                        <div class="ms-3">
+                                            @if (isActive && !isExpired)
+                                            {
+                                                <button class="btn btn-outline-danger btn-sm" @onclick="() => DeactivateSubscription(subscription.Id)" disabled="@isProcessing">
+                                                    @if (isProcessing)
+                                                    {
+                                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                                    }
+                                                    <i class="oi oi-x"></i> Cancel
+                                                </button>
+                                            }
+                                            else if (isActive && isExpired)
+                                            {
+                                                <span class="text-warning small"><i class="oi oi-warning"></i> Expired</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small"><i class="oi oi-check"></i> Inactive</span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<SubscriptionPlanDto>? subscriptionPlans;
+    private List<UserSubscriptionDto>? userSubscriptions;
+    private bool isProcessing = false;
+    private string? successMessage;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        subscriptionPlans = await SubscriptionService.GetSubscriptionPlansAsync();
+        userSubscriptions = await SubscriptionService.GetUserSubscriptionsAsync();
+    }
+
+    private async Task ActivateSubscription(Guid planId)
+    {
+        ClearMessages();
+        isProcessing = true;
+        
+        try
+        {
+            var planName = subscriptionPlans?.FirstOrDefault(p => p.Id == planId)?.Name ?? "Selected plan";
+            var success = await SubscriptionService.ActivateSubscriptionAsync(planId);
+            
+            if (success)
+            {
+                successMessage = $"Successfully subscribed to {planName}!";
+                await LoadData();
+            }
+            else
+            {
+                errorMessage = $"Failed to subscribe to {planName}. You may already have an active subscription.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"An error occurred while activating subscription: {ex.Message}";
+        }
+        finally
+        {
+            isProcessing = false;
+        }
+    }
+
+    private async Task DeactivateSubscription(int subscriptionId)
+    {
+        var subscription = userSubscriptions?.FirstOrDefault(s => s.Id == subscriptionId);
+        var planName = subscription?.SubscriptionPlanName ?? "subscription";
+        
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", $"Are you sure you want to cancel your {planName}? This action cannot be undone.");
+        if (!confirmed) return;
+
+        ClearMessages();
+        isProcessing = true;
+        
+        try
+        {
+            var success = await SubscriptionService.DeactivateSubscriptionAsync(subscriptionId);
+            
+            if (success)
+            {
+                successMessage = $"Successfully cancelled {planName}.";
+                await LoadData();
+            }
+            else
+            {
+                errorMessage = $"Failed to cancel {planName}. Please try again.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"An error occurred while cancelling subscription: {ex.Message}";
+        }
+        finally
+        {
+            isProcessing = false;
+        }
+    }
+
+    private void ClearMessages()
+    {
+        successMessage = null;
+        errorMessage = null;
+    }
+
+    private string GetStatusBadgeClass(SubscriptionManagement.Domain.Enums.SubscriptionStatus status)
+    {
+        return status switch
+        {
+            SubscriptionManagement.Domain.Enums.SubscriptionStatus.Active => "bg-success",
+            SubscriptionManagement.Domain.Enums.SubscriptionStatus.Cancelled => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+}

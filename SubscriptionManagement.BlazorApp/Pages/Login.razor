@@ -1,0 +1,110 @@
+@page "/login"
+@using SubscriptionManagement.BlazorApp.Models
+@using Microsoft.AspNetCore.Components.Authorization
+@using System.Security.Claims
+@using SubscriptionManagement.BlazorApp.Services
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager Navigation
+
+<PageTitle>Login</PageTitle>
+
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h3>Login</h3>
+            </div>
+            <div class="card-body">
+                <EditForm Model="@loginModel" OnValidSubmit="@HandleLogin">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary />
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <InputText id="email" class="form-control" @bind-Value="loginModel.Email" />
+                        <ValidationMessage For="@(() => loginModel.Email)" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <InputText id="password" type="password" class="form-control" @bind-Value="loginModel.Password" />
+                        <ValidationMessage For="@(() => loginModel.Password)" />
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(errorMessage))
+                    {
+                        <div class="alert alert-danger">@errorMessage</div>
+                    }
+
+                    <button type="submit" class="btn btn-primary w-100" disabled="@isLoading">
+                        @if (isLoading)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                        }
+                        Login
+                    </button>
+                </EditForm>
+
+                <div class="mt-3 text-center">
+                    <p>Demo Credentials:</p>
+                    <small class="text-muted">Email: demo@example.com | Password: Demo123!</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private LoginModel loginModel = new();
+    private string errorMessage = string.Empty;
+    private bool isLoading = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        if (authState.User.Identity?.IsAuthenticated == true)
+        {
+            Navigation.NavigateTo("/");
+        }
+    }
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        errorMessage = string.Empty;
+
+        try
+        {
+            // Simulate authentication - in real app, this would call AWS Cognito
+            if (loginModel.Email == "demo@example.com" && loginModel.Password == "Demo123!")
+            {
+                // Create claims for demo user
+                var claims = new List<Claim>
+                {
+                    new(ClaimTypes.Name, loginModel.Email),
+                    new(ClaimTypes.Email, loginModel.Email),
+                    new("user_id", "11111111-1111-1111-1111-111111111111"),
+                    new("access_token", "demo-jwt-token")
+                };
+
+                var identity = new ClaimsIdentity(claims, "demo");
+                var user = new ClaimsPrincipal(identity);
+                
+                ((CustomAuthenticationStateProvider)AuthenticationStateProvider).SetAuthenticationState(user);
+                Navigation.NavigateTo("/");
+            }
+            else
+            {
+                errorMessage = "Invalid email or password.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Login failed: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

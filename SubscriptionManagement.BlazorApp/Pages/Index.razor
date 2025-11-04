@@ -1,0 +1,36 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Authorization
+
+<PageTitle>Subscription Management</PageTitle>
+
+<div class="text-center">
+    <h1>Subscription Management System</h1>
+    
+    <AuthorizeView>
+        <Authorized>
+            <div class="mt-4">
+                <h3>Welcome, @context.User.Identity?.Name!</h3>
+                <p class="lead">Manage your subscriptions from the navigation menu.</p>
+                <a href="/subscriptions" class="btn btn-primary btn-lg">View Subscriptions</a>
+            </div>
+        </Authorized>
+        <NotAuthorized>
+            <div class="mt-4">
+                <p class="lead">Please log in to manage your subscriptions.</p>
+                <a href="/login" class="btn btn-primary btn-lg">Login</a>
+                
+                <div class="mt-4">
+                    <div class="card mx-auto" style="max-width: 400px;">
+                        <div class="card-body">
+                            <h5 class="card-title">Demo Credentials</h5>
+                            <p class="card-text">
+                                <strong>Email:</strong> demo@example.com<br/>
+                                <strong>Password:</strong> Demo123!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </NotAuthorized>
+    </AuthorizeView>
+</div>

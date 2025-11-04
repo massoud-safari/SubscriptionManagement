@@ -33,4 +33,17 @@ public class UserSubscriptionRepository : IUserSubscriptionRepository
             .OrderByDescending(us => us.StartDate)
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<UserSubscription?> GetByIdAsync(int id, CancellationToken cancellationToken)
+    {
+        return await _dbContext.Set<UserSubscription>()
+            .Include(us => us.SubscriptionPlanEntity)
+            .FirstOrDefaultAsync(us => us.Id == id, cancellationToken);
+    }
+
+    public async Task UpdateAndSaveAsync(UserSubscription userSubscription, CancellationToken cancellationToken)
+    {
+        _dbContext.Set<UserSubscription>().Update(userSubscription);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+    }
 }

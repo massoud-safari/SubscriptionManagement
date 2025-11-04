@@ -1,0 +1,23 @@
+@page "/logout"
+@using SubscriptionManagement.BlazorApp.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Logout</PageTitle>
+
+<div class="text-center">
+    <h3>Logging out...</h3>
+    <div class="spinner-border" role="status"></div>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        // In real implementation, this would call AWS Cognito logout
+        ((CustomAuthenticationStateProvider)AuthenticationStateProvider).Logout();
+        await JSRuntime.InvokeVoidAsync("alert", "You have been logged out successfully.");
+        Navigation.NavigateTo("/login");
+    }
+}
